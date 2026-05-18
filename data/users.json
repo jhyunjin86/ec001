@@ -1,0 +1,16 @@
+[
+  {
+    "id": "45b00d52-6be5-42b5-819b-13b3c82ca5df",
+    "username": "test",
+    "name": "joo",
+    "passwordHash": "72cde3ca02e8ec29dd322d72390e0bdd56ab5a417e5d3ba4135b5bd667c00da0",
+    "createdAt": "2026-05-18T05:15:54.013Z"
+  },
+  {
+    "id": "68e11808-0644-4c19-9e53-09666285856c",
+    "username": "test1",
+    "name": "joo",
+    "passwordHash": "9bfae3ec2859558e36b99565d72e7c3c49cfdf88508c9a96f58adb5dc87749fb",
+    "createdAt": "2026-05-18T05:17:14.859Z"
+  }
+]

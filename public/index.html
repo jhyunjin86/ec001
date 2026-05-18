@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EC 문의 게시판</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>EC 문의 게시판</h1>
+          <p>업체 문의를 등록하고 처리 현황을 한눈에 확인합니다.</p>
+        </div>
+        <div class="session-bar">
+          <span class="live-pill" id="connectionState">연결 대기</span>
+          <span class="user-pill hidden" id="userName"></span>
+          <button class="ghost-button hidden" id="logoutButton" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="auth-panel" id="authPanel" aria-label="로그인">
+          <div class="auth-box">
+            <div class="auth-tabs" role="tablist">
+              <button class="tab-button active" type="button" data-auth-tab="login">로그인</button>
+              <button class="tab-button" type="button" data-auth-tab="signup">회원가입</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+              <label>아이디<input name="username" autocomplete="username" required></label>
+              <label>패스워드<input name="password" type="password" autocomplete="current-password" required></label>
+              <button class="primary-button" type="submit">로그인</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+              <label>아이디<input name="username" autocomplete="username" required></label>
+              <label>패스워드<input name="password" type="password" autocomplete="new-password" required></label>
+              <label>패스워드 확인<input name="passwordConfirm" type="password" autocomplete="new-password" required></label>
+              <label>이름<input name="name" autocomplete="name" required></label>
+              <button class="primary-button" type="submit">회원가입</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="layout hidden" id="appPanel">
+          <section class="entry-panel" aria-labelledby="formTitle">
+            <div class="panel-head">
+              <h2 id="formTitle">문의 작성</h2>
+              <button class="ghost-button" id="resetFormButton" type="button">초기화</button>
+            </div>
+
+            <form id="inquiryForm">
+              <input type="hidden" name="id" id="inquiryId">
+              <input type="hidden" name="content" id="contentInput">
+
+              <label>문의 구분
+                <select name="sourceType" id="sourceTypeInput" required>
+                  <option value="쇼핑몰">쇼핑몰</option>
+                  <option value="EC-모니터">EC-모니터</option>
+                </select>
+              </label>
+
+              <label>문의업체
+                <input name="vendorName" id="vendorNameInput" required>
+              </label>
+
+              <label>문의한 사람
+                <input name="requesterName" id="requesterNameInput" required>
+              </label>
+
+              <label id="mallRow">쇼핑몰
+                <select name="mallName" id="mallInput"></select>
+              </label>
+
+              <label id="categoryRow">문의 분류
+                <select name="category" id="categoryInput" required></select>
+              </label>
+
+              <label id="subcategoryRow">세부항목
+                <select name="subcategory" id="subcategoryInput" required></select>
+              </label>
+
+              <label id="errorUrlRow">오류데이터 URL
+                <input name="errorUrl" id="errorUrlInput" type="url" placeholder="https://">
+              </label>
+
+              <label>오류문구
+                <textarea name="errorMessage" id="errorMessageInput" rows="3" required></textarea>
+              </label>
+
+              <label>처리 메모
+                <textarea name="memo" id="memoInput" rows="3" placeholder="필요할 때만 입력"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" id="submitButton" type="submit">저장</button>
+                <button class="ghost-button hidden" id="cancelEditButton" type="button">수정 취소</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="dashboard" aria-label="문의 현황">
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="board-tools">
+              <input id="searchInput" type="search" placeholder="업체, 쇼핑몰, 오류문구, 작성자 검색">
+              <input id="dateFromFilter" type="date" aria-label="문의등록일 시작일">
+              <input id="dateToFilter" type="date" aria-label="문의등록일 종료일">
+              <select id="statusFilter" aria-label="상태 필터">
+                <option value="전체">전체 상태</option>
+              </select>
+              <select id="categoryFilter" aria-label="문의 분류 필터">
+                <option value="전체">전체 분류</option>
+              </select>
+              <button class="primary-button" id="searchButton" type="button">검색</button>
+            </div>
+
+            <div class="stats-detail hidden" id="statsDetail">
+              <div class="detail-head">
+                <strong id="statsDetailTitle"></strong>
+                <button class="ghost-button" id="backToStatsButton" type="button">뒤로가기</button>
+              </div>
+              <div class="board" id="statsDetailBoard"></div>
+            </div>
+
+            <div id="statsSummary">
+              <div class="table-wrap">
+                <table class="stats-table" aria-label="문의 통계">
+                  <thead>
+                    <tr>
+                      <th>문의 분류</th>
+                      <th>전체</th>
+                      <th>접수</th>
+                      <th>처리중</th>
+                      <th>완료</th>
+                      <th>보류</th>
+                    </tr>
+                  </thead>
+                  <tbody id="statsTable"></tbody>
+                </table>
+              </div>
+
+              <div class="board" id="inquiryBoard"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

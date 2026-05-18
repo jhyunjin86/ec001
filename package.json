@@ -1,0 +1,15 @@
+{
+  "name": "ec-inquiry-board",
+  "version": "1.0.0",
+  "description": "EC 문의 게시판",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "mongodb": "^7.2.0"
+  }
+}
